@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRODIGY — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#06060e;--surface:#12122c;--surface2:#181842;--border:#252560;--text:#e0dff8;--text-dim:#7a79a0;--accent:#ff3c6f;--cyan:#00f0ff;--gold:#ffd700;--green:#4caf50;--red:#ff1744}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;padding:2rem;max-width:900px;margin:0 auto;line-height:1.6}
+h1{font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent);margin-bottom:0.5rem}
+.subtitle{font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--text-dim);letter-spacing:0.15em;margin-bottom:2rem}
+
+.tabs{display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.tab{font-family:'Share Tech Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;padding:0.6rem 1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text-dim);cursor:pointer;transition:all 0.2s}
+.tab:hover,.tab.on{color:var(--cyan);border-color:var(--cyan);background:rgba(0,240,255,0.05)}
+
+.panel{display:none}.panel.on{display:block}
+
+.form-group{margin-bottom:1.2rem}
+label{display:block;font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--text-dim);margin-bottom:0.3rem;text-transform:uppercase}
+input,select,textarea{width:100%;padding:0.7rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:1rem;transition:border-color 0.2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+textarea{resize:vertical;min-height:80px}
+select{cursor:pointer}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+@media(max-width:600px){.row3{grid-template-columns:1fr}}
+
+.btn{font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:0.1em;padding:0.7rem 1.5rem;border:none;border-radius:6px;cursor:pointer;transition:all 0.2s;font-weight:600}
+.btn-primary{background:var(--cyan);color:var(--bg)}.btn-primary:hover{background:#33f5ff}
+.btn-danger{background:var(--red);color:#fff}.btn-danger:hover{opacity:0.8}
+.btn-gold{background:var(--gold);color:var(--bg)}.btn-gold:hover{background:#ffe033}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text-dim)}.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-sm{font-size:0.65rem;padding:0.4rem 0.8rem}
+
+.action-bar{display:flex;gap:0.5rem;margin-top:1.5rem;flex-wrap:wrap}
+
+.obj-list{margin-top:1.5rem}
+.obj-item{display:flex;align-items:center;gap:1rem;padding:0.8rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;margin-bottom:0.5rem;font-size:0.85rem;flex-wrap:wrap}
+.obj-item.rank-marker{border-color:var(--gold);background:rgba(255,215,0,0.05)}
+.obj-item .game{color:var(--cyan);font-weight:600;min-width:120px}
+.obj-item .name{flex:1;min-width:100px}
+.obj-item .pts{font-family:'Orbitron',sans-serif;font-size:0.7rem;color:var(--gold);min-width:50px;text-align:right}
+.obj-item .rm{font-size:0.65rem;color:var(--red);cursor:pointer;opacity:0.5;transition:opacity 0.2s;font-family:'Share Tech Mono',monospace}
+.obj-item .rm:hover{opacity:1}
+
+.output-box{position:relative;margin-top:1rem}
+.output-box textarea{font-family:'Share Tech Mono',monospace;font-size:0.7rem;line-height:1.4;min-height:300px;background:#080818}
+.copy-btn{position:absolute;top:0.5rem;right:0.5rem}
+
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);padding:0.8rem 1.5rem;border-radius:6px;font-family:'Share Tech Mono',monospace;font-size:0.8rem;z-index:999;transition:opacity 0.3s;pointer-events:none}
+.toast.ok{background:var(--green);color:#fff}
+.toast.err{background:var(--red);color:#fff}
+.toast.hidden{opacity:0}
+
+.help-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-bottom:2rem;font-size:0.85rem;color:var(--text-dim);line-height:1.7}
+.help-box strong{color:var(--text)}
+.help-box code{background:rgba(0,240,255,0.08);padding:0.1rem 0.4rem;border-radius:3px;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--cyan)}
+
+.warn-box{background:rgba(255,23,68,0.08);border:1px solid var(--red);border-radius:6px;padding:1rem;margin-top:1rem;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--red);display:none}
+
+.status-bar{font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-bottom:1.5rem;padding:0.6rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem}
+.status-bar .count{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<h1>BRODIGY ADMIN</h1>
+<p class="subtitle">Add objectives, rank-ups, and completed games — then export to data.json</p>
+
+<div class="status-bar" id="statusBar">
+  <span>Loaded: <span class="count" id="statusCount">0 objectives, 0 games</span></span>
+  <span>
+    <button class="btn btn-ghost btn-sm" onclick="syncFromJson()">Reload from data.json</button>
+    <button class="btn btn-danger btn-sm" onclick="clearAll()" style="margin-left:0.3rem">Reset All</button>
+  </span>
+</div>
+
+<div class="tabs">
+  <div class="tab on" data-tab="add">Add Objective</div>
+  <div class="tab" data-tab="rank">Add Rank-Up</div>
+  <div class="tab" data-tab="game">Add Completed Game</div>
+  <div class="tab" data-tab="list">View All</div>
+  <div class="tab" data-tab="export">Export</div>
+  <div class="tab" data-tab="help">How To Update</div>
+</div>
+
+<!-- ADD OBJECTIVE -->
+<div class="panel on" id="p-add">
+  <div class="form-group"><label>Game</label><input id="objGame" placeholder="e.g. Trials Rising"></div>
+  <div class="form-group"><label>Objective Name</label><input id="objName" placeholder="e.g. The Mantis"></div>
+  <div class="form-group"><label>Description</label><textarea id="objDesc" placeholder="What does the player have to do?"></textarea></div>
+  <div class="row3">
+    <div class="form-group"><label>Genre</label>
+      <select id="objGenre"><option value="Action">Action</option><option value="Arcade">Arcade</option><option value="Bullet Hell">Bullet Hell</option><option value="First-Person">First-Person</option><option value="Platformer">Platformer</option><option value="Strategy">Strategy</option></select>
+    </div>
+    <div class="form-group"><label>Points</label><input id="objPts" type="number" value="0" min="0"></div>
+    <div class="form-group"><label>Tier</label>
+      <select id="objTier"><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="5">Tier 5</option><option value="CO">CO (Challenge Only)</option></select>
+    </div>
+  </div>
+  <div class="form-group"><label>Date Completed</label><input id="objDate" type="date"></div>
+  <div class="action-bar">
+    <button class="btn btn-primary" onclick="addObjective()">+ Add Objective</button>
+  </div>
+</div>
+
+<!-- ADD RANK -->
+<div class="panel" id="p-rank">
+  <p style="color:var(--text-dim);margin-bottom:1rem">Add a rank milestone marker. This goes between objectives to show when you ranked up.</p>
+  <div class="form-group"><label>Rank Achieved</label>
+    <select id="rankSelect"><option value="D">D</option><option value="C">C</option><option value="B">B</option><option value="A">A</option><option value="S">S</option><option value="SS">SS</option></select>
+  </div>
+  <div class="action-bar">
+    <button class="btn btn-gold" onclick="addRank()">+ Add Rank-Up</button>
+  </div>
+</div>
+
+<!-- ADD COMPLETED GAME -->
+<div class="panel" id="p-game">
+  <div class="form-group"><label>Game Name</label><input id="cgName" placeholder="e.g. Geometry Dash"></div>
+  <div class="row3">
+    <div class="form-group"><label>Total Points</label><input id="cgPts" type="number" value="0" min="0"></div>
+    <div class="form-group"><label>Overall Tier</label>
+      <select id="cgTier"><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="5">Tier 5</option></select>
+    </div>
+    <div class="form-group"><label>Date Completed</label><input id="cgDate" type="date"></div>
+  </div>
+  <div class="action-bar">
+    <button class="btn btn-primary" onclick="addGame()">+ Add Completed Game</button>
+  </div>
+</div>
+
+<!-- VIEW ALL -->
+<div class="panel" id="p-list">
+  <h3 style="font-family:'Orbitron',sans-serif;font-size:1rem;margin-bottom:0.5rem">Objectives</h3>
+  <div id="objList" class="obj-list"></div>
+  <h3 style="font-family:'Orbitron',sans-serif;font-size:1rem;margin-top:2rem;margin-bottom:0.5rem">Completed Games</h3>
+  <div id="cgList" class="obj-list"></div>
+</div>
+
+<!-- EXPORT -->
+<div class="panel" id="p-export">
+  <p style="color:var(--text-dim);margin-bottom:1rem">Click the button to generate your updated <code style="color:var(--cyan)">data.json</code>. Then copy it and paste it into your repo on GitHub.</p>
+  <button class="btn btn-primary" onclick="generateExport()">Generate data.json</button>
+  <div class="warn-box" id="exportWarn"></div>
+  <div class="output-box" id="exportBox" style="display:none">
+    <textarea id="exportOutput" readonly></textarea>
+    <button class="btn btn-gold btn-sm copy-btn" onclick="copyExport()">Copy</button>
+  </div>
+</div>
+
+<!-- HELP -->
+<div class="panel" id="p-help">
+  <div class="help-box">
+    <strong>How to update your website:</strong><br><br>
+    1. Open this admin page and add your new objectives, rank-ups, or completed games<br>
+    2. Go to the <strong>Export</strong> tab and click <strong>Generate data.json</strong><br>
+    3. Click <strong>Copy</strong> to copy the JSON<br>
+    4. Go to your GitHub repo &rarr; click on <code>data.json</code> &rarr; click the pencil (edit) icon<br>
+    5. Select all the old content (Ctrl+A) and paste the new JSON (Ctrl+V)<br>
+    6. Click <strong>Commit changes</strong> at the bottom<br>
+    7. Wait about 1 minute for GitHub Pages to update — done!<br><br>
+    <strong>Tips:</strong><br>
+    &bull; Your data is saved in your browser automatically — you won't lose it if you close the tab<br>
+    &bull; If you updated data.json from another device, click <strong>Reload from data.json</strong> at the top to sync<br>
+    &bull; The admin page is just for YOU — visitors only see the main site<br>
+    &bull; If you mess something up, you can always undo on GitHub (view commit history)
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+// === STATE ===
+var state = {
+  profile: {
+    name: "BRODIGY",
+    tagline: "Push the limits. Break the game.",
+    link: "https://cedb.me",
+    builtBy: { name: "pinkkboi", url: "https://github.com/pinkkboi" }
+  },
+  ranks: ["D","C","B","A","S","SS"],
+  objectives: [],
+  completedGames: []
+};
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// === INIT ===
+async function init() {
+  var saved = localStorage.getItem('brodigy-admin');
+  if (saved) {
+    try { state = JSON.parse(saved); } catch(e) { /* corrupt localStorage, proceed with default */ }
+  } else {
+    await loadFromJson();
+  }
+  updateStatus();
+  refreshList();
+}
+
+async function loadFromJson() {
+  try {
+    var r = await fetch('data.json');
+    if (r.ok) {
+      var data = await r.json();
+      // Validate structure
+      if (data.objectives && Array.isArray(data.objectives)) {
+        state = data;
+      }
+    }
+  } catch(e) { /* silently fail — will use defaults */ }
+}
+
+async function syncFromJson() {
+  if (!confirm('This will replace your local data with whatever is currently in data.json on the server. Continue?')) return;
+  await loadFromJson();
+  save();
+  updateStatus();
+  refreshList();
+  toast('Synced from data.json — ' + countObjs() + ' objectives loaded');
+}
+
+function clearAll() {
+  if (!confirm('This will erase ALL objectives and completed games from the admin. Are you sure?')) return;
+  if (!confirm('Really? This cannot be undone.')) return;
+  state.objectives = [];
+  state.completedGames = [];
+  save();
+  updateStatus();
+  refreshList();
+  toast('All data cleared');
+}
+
+function save() {
+  localStorage.setItem('brodigy-admin', JSON.stringify(state));
+  updateStatus();
+}
+
+function countObjs() { return state.objectives.filter(function(o) { return o.game; }).length; }
+
+function updateStatus() {
+  var oc = countObjs();
+  var gc = (state.completedGames || []).length;
+  document.getElementById('statusCount').textContent = oc + ' objective' + (oc !== 1 ? 's' : '') + ', ' + gc + ' game' + (gc !== 1 ? 's' : '');
+}
+
+// === TABS ===
+document.querySelectorAll('.tab').forEach(function(t) {
+  t.onclick = function() {
+    document.querySelectorAll('.tab').forEach(function(x) { x.classList.remove('on'); });
+    document.querySelectorAll('.panel').forEach(function(x) { x.classList.remove('on'); });
+    t.classList.add('on');
+    document.getElementById('p-' + t.dataset.tab).classList.add('on');
+    if (t.dataset.tab === 'list') refreshList();
+  };
+});
+
+// === ADD OBJECTIVE ===
+function addObjective() {
+  var game = document.getElementById('objGame').value.trim();
+  var name = document.getElementById('objName').value.trim();
+  var desc = document.getElementById('objDesc').value.trim();
+  var genre = document.getElementById('objGenre').value;
+  var points = parseInt(document.getElementById('objPts').value) || 0;
+  var tier = document.getElementById('objTier').value;
+  var date = document.getElementById('objDate').value;
+
+  if (!game || !name) return toast('Need at least a game and objective name', true);
+
+  var tierVal = tier === 'CO' ? 'CO' : parseInt(tier);
+  state.objectives.push({ game: game, name: name, desc: desc, genre: genre, points: points, tier: tierVal, date: date });
+  save();
+
+  document.getElementById('objGame').value = '';
+  document.getElementById('objName').value = '';
+  document.getElementById('objDesc').value = '';
+  document.getElementById('objPts').value = '0';
+  document.getElementById('objDate').value = '';
+
+  toast('Added: ' + game + ' — ' + name);
+}
+
+// === ADD RANK ===
+function addRank() {
+  var rank = document.getElementById('rankSelect').value;
+  state.objectives.push({ rank: rank });
+  save();
+  toast('Added rank-up: ' + rank + ' RANK');
+}
+
+// === ADD COMPLETED GAME ===
+function addGame() {
+  var name = document.getElementById('cgName').value.trim();
+  var points = parseInt(document.getElementById('cgPts').value) || 0;
+  var tier = parseInt(document.getElementById('cgTier').value);
+  var date = document.getElementById('cgDate').value;
+
+  if (!name) return toast('Need a game name', true);
+
+  state.completedGames.push({ name: name, points: points, tier: tier, date: date });
+  save();
+
+  document.getElementById('cgName').value = '';
+  document.getElementById('cgPts').value = '0';
+  document.getElementById('cgDate').value = '';
+
+  toast('Added completed game: ' + name);
+}
+
+// === VIEW LIST ===
+function refreshList() {
+  var ol = document.getElementById('objList');
+  ol.innerHTML = '';
+  state.objectives.forEach(function(o, i) {
+    var d = document.createElement('div');
+    if (o.rank) {
+      d.className = 'obj-item rank-marker';
+      d.innerHTML = '<span style="color:var(--gold);font-family:Orbitron,sans-serif;font-weight:800;font-size:0.8rem">' + esc(o.rank) + ' RANK</span><span style="flex:1"></span><span class="rm" data-idx="' + i + '">remove</span>';
+    } else {
+      d.className = 'obj-item';
+      d.innerHTML = '<span class="game">' + esc(o.game) + '</span><span class="name">' + esc(o.name) + '</span><span class="pts">' + (o.points || 0) + ' pts</span><span class="rm" data-idx="' + i + '">remove</span>';
+    }
+    d.querySelector('.rm').addEventListener('click', function() { removeObj(i); });
+    ol.appendChild(d);
+  });
+
+  var cl = document.getElementById('cgList');
+  cl.innerHTML = '';
+  (state.completedGames || []).forEach(function(g, i) {
+    var d = document.createElement('div');
+    d.className = 'obj-item';
+    d.innerHTML = '<span class="game">' + esc(g.name) + '</span><span class="name">Tier ' + g.tier + ' &middot; ' + (g.points || 0) + ' pts</span><span class="rm" data-idx="' + i + '">remove</span>';
+    d.querySelector('.rm').addEventListener('click', function() { removeGame(i); });
+    cl.appendChild(d);
+  });
+}
+
+function removeObj(i) {
+  var o = state.objectives[i];
+  var label = o.rank ? o.rank + ' RANK' : o.game + ' — ' + o.name;
+  if (confirm('Remove "' + label + '"?')) {
+    state.objectives.splice(i, 1);
+    save();
+    refreshList();
+    toast('Removed');
+  }
+}
+
+function removeGame(i) {
+  if (confirm('Remove "' + state.completedGames[i].name + '"?')) {
+    state.completedGames.splice(i, 1);
+    save();
+    refreshList();
+    toast('Removed');
+  }
+}
+
+// === EXPORT ===
+function generateExport() {
+  var warn = document.getElementById('exportWarn');
+  var oc = countObjs();
+
+  // Safety warnings
+  if (oc === 0) {
+    warn.textContent = 'WARNING: You have 0 objectives. Exporting this will make your website empty. Did you mean to click "Reload from data.json" first?';
+    warn.style.display = 'block';
+  } else if (oc < 10) {
+    warn.textContent = 'Heads up: You only have ' + oc + ' objectives. If this seems low, you might want to "Reload from data.json" first to make sure you have all your data.';
+    warn.style.display = 'block';
+  } else {
+    warn.style.display = 'none';
+  }
+
+  var json = JSON.stringify(state, null, 2);
+  document.getElementById('exportBox').style.display = 'block';
+  document.getElementById('exportOutput').value = json;
+}
+
+function copyExport() {
+  var text = document.getElementById('exportOutput').value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      toast('Copied to clipboard!');
+    }).catch(function() {
+      fallbackCopy();
+    });
+  } else {
+    fallbackCopy();
+  }
+}
+
+function fallbackCopy() {
+  var ta = document.getElementById('exportOutput');
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  document.execCommand('copy');
+  toast('Copied to clipboard!');
+}
+
+// === TOAST ===
+function toast(msg, err) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + (err ? 'err' : 'ok');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function() { t.classList.add('hidden'); }, 2500);
+}
+
+init();
+</script>
+</body>
+</html>

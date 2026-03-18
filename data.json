@@ -1,0 +1,315 @@
+{
+  "profile": {
+    "name": "BRODIGY",
+    "tagline": "Push the limits. Break the game.",
+    "link": "https://cedb.me",
+    "builtBy": {
+      "name": "pinkkboi",
+      "url": "https://github.com/pinkkboi"
+    }
+  },
+  "ranks": ["D", "C", "B", "A", "S", "SS"],
+  "objectives": [
+    {
+      "game": "Peaks of Yore",
+      "name": "Getting over it",
+      "desc": "Beat all speedruns and summit all Advanced climbs in The Great Gales & Northern Range and Great Bulwark without safety harness.",
+      "genre": "First-Person",
+      "points": 15,
+      "tier": 1,
+      "date": "2025-09-18"
+    },
+    {
+      "game": "Geometry Dash",
+      "name": "The Impossible Game",
+      "desc": "Beat all official levels in Normal Mode.",
+      "genre": "Platformer",
+      "points": 35,
+      "tier": 2,
+      "date": "2025-09-18"
+    },
+    { "rank": "D" },
+    {
+      "game": "Geometry Dash",
+      "name": "Demon Dasher",
+      "desc": "Complete all Gauntlets from Version 2.1.",
+      "genre": "Platformer",
+      "points": 60,
+      "tier": 3,
+      "date": "2025-09-21"
+    },
+    {
+      "game": "Peaks of Yore",
+      "name": "Daring Adventurer",
+      "desc": "Summit all peaks in The Great Gales & Northern Range without ropes.",
+      "genre": "First-Person",
+      "points": 70,
+      "tier": 3,
+      "date": "2025-10-12"
+    },
+    {
+      "game": "Peaks of Yore",
+      "name": "Tempest Tamer",
+      "desc": "Complete Solemn Tempest without safety harness.",
+      "genre": "First-Person",
+      "points": 15,
+      "tier": 1,
+      "date": "2025-10-12"
+    },
+    {
+      "game": "Peaks of Yore",
+      "name": "Yore not Done Yet",
+      "desc": "Summit all peaks in The Great Alps without ropes.",
+      "genre": "First-Person",
+      "points": 50,
+      "tier": 3,
+      "date": "2025-10-20"
+    },
+    {
+      "game": "A Dance of Fire and Ice",
+      "name": "Orbitals on the Double",
+      "desc": "Obtain the speed trial lantern for Worlds 1 through 12 and beat World B.",
+      "genre": "Arcade",
+      "points": 10,
+      "tier": 1,
+      "date": "2025-10-30"
+    },
+    { "rank": "C" },
+    {
+      "game": "A Dance of Fire and Ice",
+      "name": "A Dance of Trial and Error",
+      "desc": "Obtain the speed trial lantern for every world in the Xtra, Crown and Muse Dash islands.",
+      "genre": "Arcade",
+      "points": 30,
+      "tier": 2,
+      "date": "2025-11-06"
+    },
+    {
+      "game": "Peaks of Yore",
+      "name": "Free Solo",
+      "desc": "Summit all peaks in The Great Gales & Northern Range in Free Solo mode.",
+      "genre": "First-Person",
+      "points": 30,
+      "tier": 2,
+      "date": "2025-11-15"
+    },
+    {
+      "game": "Trials Fusion",
+      "name": "Welcome to The Future",
+      "desc": "Obtain at least a gold medal everywhere possible.",
+      "genre": "Arcade",
+      "points": 50,
+      "tier": 3,
+      "date": "2025-11-20"
+    },
+    {
+      "game": "Trials Rising",
+      "name": "World Tour",
+      "desc": "Obtain all 209 non-ninja Gold medals.",
+      "genre": "Arcade",
+      "points": 50,
+      "tier": 3,
+      "date": "2025-11-28"
+    },
+    {
+      "game": "Trials Gold Evo",
+      "name": "Gold",
+      "desc": "Obtain the gold medal on all of the non-tournament, non-skill game tracks.",
+      "genre": "Arcade",
+      "points": 25,
+      "tier": 2,
+      "date": ""
+    },
+    {
+      "game": "Trials Rising",
+      "name": "Rise Above",
+      "desc": "Pass White Belt, Orange Belt, Yellow Belt, and Rise of the Dragon.",
+      "genre": "Arcade",
+      "points": 25,
+      "tier": 2,
+      "date": "2025-12-10"
+    },
+    {
+      "game": "Trials Rising",
+      "name": "Giga Chadwick",
+      "desc": "Complete one of the baseline Level 2 tracks on either Fusion or Rising.",
+      "genre": "Arcade",
+      "points": 0,
+      "tier": "CO",
+      "date": "2025-12-10"
+    },
+    {
+      "game": "Fruit Mountain",
+      "name": "Unstill Life",
+      "desc": "Achieve a score of 8000.",
+      "genre": "Strategy",
+      "points": 10,
+      "tier": 1,
+      "date": "2026-01-08"
+    },
+    {
+      "game": "Celeste",
+      "name": "Mountain Climber",
+      "desc": "Prove Yourself.",
+      "genre": "Platformer",
+      "points": 20,
+      "tier": 2,
+      "date": "2026-01-11"
+    },
+    {
+      "game": "Geometry Dash",
+      "name": "Gauntlet Crusher",
+      "desc": "Complete all currently released Gauntlets from Version 2.2.",
+      "genre": "Platformer",
+      "points": 60,
+      "tier": 3,
+      "date": "2026-01-15"
+    },
+    { "rank": "B" },
+    {
+      "game": "Sekiro: Shadows Die Twice",
+      "name": "One-Armed Wolf",
+      "desc": "Beat all the bosses.",
+      "genre": "Action",
+      "points": 15,
+      "tier": 2,
+      "date": "2026-01-16"
+    },
+    {
+      "game": "Trials Rising",
+      "name": "The Mantis",
+      "desc": "Obtain all 209 non-ninja Platinum medals.",
+      "genre": "Arcade",
+      "points": 125,
+      "tier": 4,
+      "date": "2026-02-02"
+    },
+    {
+      "game": "Trials Gold Evo",
+      "name": "Platinum",
+      "desc": "Obtain the platinum medal on all of the non-tournament, non-skill game tracks.",
+      "genre": "Arcade",
+      "points": 50,
+      "tier": 3,
+      "date": "2026-02-04"
+    },
+    {
+      "game": "Trials Gold Evo",
+      "name": "The Phoenix",
+      "desc": "Obtain the platinum medal for all tournaments.",
+      "genre": "Arcade",
+      "points": 100,
+      "tier": 4,
+      "date": "2026-02-11"
+    },
+    {
+      "game": "Trials Gold Evo",
+      "name": "Circus Clown",
+      "desc": "Obtain the platinum medal for all skill games.",
+      "genre": "Arcade",
+      "points": 25,
+      "tier": 2,
+      "date": "2026-02-11"
+    },
+    {
+      "game": "Geometry Dash",
+      "name": "Numismatist",
+      "desc": "Collect all 164 Secret Coins.",
+      "genre": "Platformer",
+      "points": 120,
+      "tier": 4,
+      "date": "2026-02-20"
+    },
+    {
+      "game": "Hyper Demon",
+      "name": "DEICIDE",
+      "desc": "Beat the game.",
+      "genre": "First-Person",
+      "points": 20,
+      "tier": 2,
+      "date": "2026-02-21"
+    },
+    {
+      "game": "Hyper Demon",
+      "name": "DIGNIFIED",
+      "desc": "Get a score of 300 or higher and earn the golden dagger.",
+      "genre": "First-Person",
+      "points": 60,
+      "tier": 3,
+      "date": "2026-02-21"
+    },
+    { "rank": "A" },
+    {
+      "game": "Trials Rising",
+      "name": "Doughnuts and Bolts",
+      "desc": "Complete one of the baseline Level 3 tracks on either Fusion or Rising.",
+      "genre": "Arcade",
+      "points": 0,
+      "tier": "CO",
+      "date": "2026-02-24"
+    },
+    {
+      "game": "Beton Brutal",
+      "name": "Beton Climber",
+      "desc": "Reach the top of BETON BRUTAL.",
+      "genre": "First-Person",
+      "points": 15,
+      "tier": 1,
+      "date": "2026-02-25"
+    },
+    {
+      "game": "Beton Brutal",
+      "name": "Water Park",
+      "desc": "Reach the top of BETON BATH.",
+      "genre": "First-Person",
+      "points": 20,
+      "tier": 2,
+      "date": "2026-03-01"
+    },
+    {
+      "game": "Beton Brutal",
+      "name": "Anniversary",
+      "desc": "Reach the top of BETON BIRTHDAY.",
+      "genre": "First-Person",
+      "points": 25,
+      "tier": 2,
+      "date": "2026-03-10"
+    },
+    {
+      "game": "Beton Brutal",
+      "name": "Brutal Runner",
+      "desc": "Reach the top of BETON BRUTAL in under 15 minutes.",
+      "genre": "First-Person",
+      "points": 25,
+      "tier": 2,
+      "date": "2026-03-13"
+    },
+    { "rank": "S" }
+  ],
+  "completedGames": [
+    {
+      "name": "Fruit Mountain",
+      "points": 10,
+      "tier": 1,
+      "date": "2026-01-08"
+    },
+    {
+      "name": "Trials Evolution: Gold Edition",
+      "points": 200,
+      "tier": 5,
+      "date": "2026-02-11"
+    },
+    {
+      "name": "Geometry Dash",
+      "points": 275,
+      "tier": 5,
+      "date": "2026-02-20"
+    },
+    {
+      "name": "Beton Brutal",
+      "points": 85,
+      "tier": 4,
+      "date": "2026-03-13"
+    }
+  ]
+}
